@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prometheus-lora"
+version = "0.1.0"
+description = "LoRA implemented from scratch, with multi-adapter serving and a forgetting benchmark"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sharan Srinivas Arvind" }]
+keywords = ["lora", "peft", "fine-tuning", "adapters", "transformer", "serving"]
+dependencies = ["torch>=2.0", "numpy"]
+
+[project.optional-dependencies]
+# ruff is pinned: an unpinned linter means CI breaks whenever a new release
+# changes the default rule set, with no change on our side.
+dev = ["pytest>=7", "matplotlib>=3.7", "ruff>=0.15.11,<0.16"]
+# only for scripts/finetune_llama.py, which needs to download model weights
+llm = ["transformers>=4.40", "peft>=0.10", "datasets>=2.18", "accelerate>=0.29"]
+
+[project.scripts]
+prometheus = "prometheus.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prometheus*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# corpora are downloaded by the code, not committed
+data/*.txt
+
+# the pretrained base model is large; adapters ARE committed, they are tiny
+results/base.pt
+results/*.log
+results/llama_run/
+
+.DS_Store
+.vscode/
+.idea/
