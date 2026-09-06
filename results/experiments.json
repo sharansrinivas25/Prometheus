@@ -1,0 +1,371 @@
+{
+  "tune": {
+    "steps": 400,
+    "batch_size": 16,
+    "lr": 0.001
+  },
+  "base": {
+    "params": 1814016,
+    "non_embedding": 1789440,
+    "vocab_size": 95,
+    "config": {
+      "vocab_size": 95,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 192,
+      "dropout": 0.1,
+      "bias": false
+    },
+    "pretrained_on": "shakespeare",
+    "loss": {
+      "shakespeare": 1.6064127206802368,
+      "austen": 1.9356119871139525,
+      "sherlock": 2.007722544670105,
+      "bible": 2.150999584197998,
+      "python": 5.77124927520752
+    }
+  },
+  "parameter_cost": {
+    "by_rank": [
+      {
+        "r": 1,
+        "trainable": 12288,
+        "total": 1826304,
+        "trainable_pct": 0.6728343145500421,
+        "adapter_bytes": 49152,
+        "full_model_bytes": 7305216,
+        "n_lora_layers": 16,
+        "optimiser_bytes": 147456
+      },
+      {
+        "r": 2,
+        "trainable": 24576,
+        "total": 1838592,
+        "trainable_pct": 1.3366750208855471,
+        "adapter_bytes": 98304,
+        "full_model_bytes": 7354368,
+        "n_lora_layers": 16,
+        "optimiser_bytes": 294912
+      },
+      {
+        "r": 4,
+        "trainable": 49152,
+        "total": 1863168,
+        "trainable_pct": 2.6380873866446826,
+        "adapter_bytes": 196608,
+        "full_model_bytes": 7452672,
+        "n_lora_layers": 16,
+        "optimiser_bytes": 589824
+      },
+      {
+        "r": 8,
+        "trainable": 98304,
+        "total": 1912320,
+        "trainable_pct": 5.140562248995984,
+        "adapter_bytes": 393216,
+        "full_model_bytes": 7649280,
+        "n_lora_layers": 16,
+        "optimiser_bytes": 1179648
+      },
+      {
+        "r": 16,
+        "trainable": 196608,
+        "total": 2010624,
+        "trainable_pct": 9.778456837280366,
+        "adapter_bytes": 786432,
+        "full_model_bytes": 8042496,
+        "n_lora_layers": 16,
+        "optimiser_bytes": 2359296
+      },
+      {
+        "r": 32,
+        "trainable": 393216,
+        "total": 2207232,
+        "trainable_pct": 17.81489213639527,
+        "adapter_bytes": 1572864,
+        "full_model_bytes": 8828928,
+        "n_lora_layers": 16,
+        "optimiser_bytes": 4718592
+      }
+    ],
+    "full_finetune_trainable": 1814016,
+    "full_finetune_optimiser_bytes": 21768192
+  },
+  "per_domain": [
+    {
+      "domain": "austen",
+      "base_target_loss": 1.9356119871139525,
+      "base_source_loss": 1.6064127206802368,
+      "lora": {
+        "target_loss": 1.463843822479248,
+        "source_loss": 1.8570822668075562,
+        "trainable": 98304,
+        "seconds": 95.9487880949996,
+        "learned": 0.4717681646347045,
+        "forgotten": 0.2506695461273194
+      },
+      "full": {
+        "target_loss": 1.31064080397288,
+        "source_loss": 2.102400331497192,
+        "trainable": 1814016,
+        "seconds": 89.02867776300036,
+        "learned": 0.6249711831410725,
+        "forgotten": 0.4959876108169554
+      }
+    },
+    {
+      "domain": "sherlock",
+      "base_target_loss": 2.007722544670105,
+      "base_source_loss": 1.6064127206802368,
+      "lora": {
+        "target_loss": 1.560017426808675,
+        "source_loss": 1.8406586170196533,
+        "trainable": 98304,
+        "seconds": 87.93389161000005,
+        "learned": 0.44770511786142975,
+        "forgotten": 0.2342458963394165
+      },
+      "full": {
+        "target_loss": 1.4521690766016642,
+        "source_loss": 2.068169527053833,
+        "trainable": 1814016,
+        "seconds": 97.19330198599982,
+        "learned": 0.5555534680684406,
+        "forgotten": 0.4617568063735964
+      }
+    },
+    {
+      "domain": "bible",
+      "base_target_loss": 2.150999584197998,
+      "base_source_loss": 1.6064127206802368,
+      "lora": {
+        "target_loss": 1.4344937721888225,
+        "source_loss": 2.0157887506484986,
+        "trainable": 98304,
+        "seconds": 91.99051224800041,
+        "learned": 0.7165058120091756,
+        "forgotten": 0.40937602996826183
+      },
+      "full": {
+        "target_loss": 1.2992148081461588,
+        "source_loss": 2.4029191589355468,
+        "trainable": 1814016,
+        "seconds": 89.66053745299996,
+        "learned": 0.8517847760518393,
+        "forgotten": 0.79650643825531
+      }
+    },
+    {
+      "domain": "python",
+      "base_target_loss": 5.77124927520752,
+      "base_source_loss": 1.6064127206802368,
+      "lora": {
+        "target_loss": 1.572649319966634,
+        "source_loss": 2.2862424755096438,
+        "trainable": 98304,
+        "seconds": 93.27670127300007,
+        "learned": 4.198599955240886,
+        "forgotten": 0.679829754829407
+      },
+      "full": {
+        "target_loss": 1.1013469060262044,
+        "source_loss": 2.99664813041687,
+        "trainable": 1814016,
+        "seconds": 91.06073044300001,
+        "learned": 4.669902369181315,
+        "forgotten": 1.3902354097366334
+      }
+    }
+  ],
+  "rank_ablation": [
+    {
+      "domain": "austen",
+      "r": 1,
+      "trainable": 12288,
+      "target_loss": 1.5353637218475342,
+      "source_loss": 1.8239346325397492,
+      "learned": 0.4002482652664183
+    },
+    {
+      "domain": "austen",
+      "r": 2,
+      "trainable": 24576,
+      "target_loss": 1.5073106209437053,
+      "source_loss": 1.8482730686664581,
+      "learned": 0.4283013661702473
+    },
+    {
+      "domain": "austen",
+      "r": 4,
+      "trainable": 49152,
+      "target_loss": 1.4807273944218953,
+      "source_loss": 1.844119369983673,
+      "learned": 0.4548845926920573
+    },
+    {
+      "domain": "austen",
+      "r": 8,
+      "trainable": 98304,
+      "target_loss": 1.4597976843516032,
+      "source_loss": 1.8425444662570953,
+      "learned": 0.4758143027623494
+    },
+    {
+      "domain": "austen",
+      "r": 16,
+      "trainable": 196608,
+      "target_loss": 1.4488579988479615,
+      "source_loss": 1.8429080188274383,
+      "learned": 0.48675398826599103
+    },
+    {
+      "domain": "austen",
+      "r": 32,
+      "trainable": 393216,
+      "target_loss": 1.4441419919331868,
+      "source_loss": 1.847764927148819,
+      "learned": 0.49146999518076573
+    },
+    {
+      "domain": "python",
+      "r": 1,
+      "trainable": 12288,
+      "target_loss": 1.7759549299875894,
+      "source_loss": 2.2204048871994018,
+      "learned": 3.9952943452199303
+    },
+    {
+      "domain": "python",
+      "r": 2,
+      "trainable": 24576,
+      "target_loss": 1.6671549161275228,
+      "source_loss": 2.2843215703964233,
+      "learned": 4.104094359079998
+    },
+    {
+      "domain": "python",
+      "r": 4,
+      "trainable": 49152,
+      "target_loss": 1.6174304405848186,
+      "source_loss": 2.2793386340141297,
+      "learned": 4.153818834622701
+    },
+    {
+      "domain": "python",
+      "r": 8,
+      "trainable": 98304,
+      "target_loss": 1.5724252541859944,
+      "source_loss": 2.293178951740265,
+      "learned": 4.198824021021526
+    },
+    {
+      "domain": "python",
+      "r": 16,
+      "trainable": 196608,
+      "target_loss": 1.5521966457366942,
+      "source_loss": 2.282999801635742,
+      "learned": 4.219052629470825
+    },
+    {
+      "domain": "python",
+      "r": 32,
+      "trainable": 393216,
+      "target_loss": 1.5508499145507812,
+      "source_loss": 2.304605579376221,
+      "learned": 4.220399360656739
+    }
+  ],
+  "module_ablation": [
+    {
+      "targets": "attention only",
+      "modules": [
+        "qkv",
+        "proj"
+      ],
+      "trainable": 67584,
+      "target_loss": 1.501409077644348,
+      "source_loss": 1.8021658122539521
+    },
+    {
+      "targets": "mlp only",
+      "modules": [
+        "fc"
+      ],
+      "trainable": 30720,
+      "target_loss": 1.5230114142100015,
+      "source_loss": 1.8134818971157074
+    },
+    {
+      "targets": "attention + mlp",
+      "modules": [
+        "qkv",
+        "proj",
+        "fc"
+      ],
+      "trainable": 98304,
+      "target_loss": 1.4597976843516032,
+      "source_loss": 1.8425444662570953
+    }
+  ],
+  "merging": {
+    "max_abs_difference": 1.6689300537109375e-06,
+    "unmerged_ms": 3.944708200015157,
+    "merged_ms": 3.0221901999842276,
+    "overhead_pct": 30.52481607662364
+  },
+  "serving": {
+    "swap": {
+      "swap_ms_median": 0.4806179995284765,
+      "swap_ms_max": 0.6217420004759333,
+      "full_model_copy_ms": 6.286286000128409,
+      "speedup": 13.079589208676627,
+      "n_swaps": 40
+    },
+    "memory": [
+      {
+        "n_adapters": 1,
+        "base_params": 1814016,
+        "adapter_params": 98304,
+        "lora_total_bytes": 7649280,
+        "separate_total_bytes": 7256064
+      },
+      {
+        "n_adapters": 2,
+        "base_params": 1814016,
+        "adapter_params": 98304,
+        "lora_total_bytes": 8042496,
+        "separate_total_bytes": 14512128
+      },
+      {
+        "n_adapters": 4,
+        "base_params": 1814016,
+        "adapter_params": 98304,
+        "lora_total_bytes": 8828928,
+        "separate_total_bytes": 29024256
+      },
+      {
+        "n_adapters": 10,
+        "base_params": 1814016,
+        "adapter_params": 98304,
+        "lora_total_bytes": 11188224,
+        "separate_total_bytes": 72560640
+      },
+      {
+        "n_adapters": 50,
+        "base_params": 1814016,
+        "adapter_params": 98304,
+        "lora_total_bytes": 26916864,
+        "separate_total_bytes": 362803200
+      }
+    ]
+  },
+  "samples": {
+    "base": "The soldies and music, appurity\neach more in the ceast of a pricheed,\nThey hope since and so lovers and power forget.\n\nGARENCE:\nMetter I saw well.\n\nYORK:\nWhy, dree, sir, madam; for a l",
+    "austen": "The soly will\nI must be pluctuones, and you have come officered a breachter offer. But what\nshe had promposed for her last not about it. But were said to it of their\neasural of his per",
+    "sherlock": "The soldies a\nmarry about upon here, and with the earther of the persuade, however\nswear the look saw of the brids of last the kingtly are and i' the\nstreet of the one traadors of fair",
+    "bible": "The said with\nI must be plucked up the land of the art of the LORD delives, and sins\nthe children shall prince before leave Relab; they have been them their\nsons even at take to Lefain",
+    "python": "The subs with\n                  else action help.conflictions: argumentster options|\n\n            self.name|option_ple, arguments; the arguments' self.`\n                ready subsequir"
+  },
+  "runtime_seconds": 2229.5
+}
